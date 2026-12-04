@@ -114,6 +114,7 @@ export default grammar({
     [$.unit, $.formal_parameters],
     [$.primary_expression, $._pattern],
     [$.primary_expression, $.record_pattern],
+    [$.block, $.record_pattern],
     [$.primary_expression, $.spread_pattern],
     [$.primary_expression, $._literal_pattern],
     [$.primary_expression, $._jsx_child],
@@ -162,8 +163,11 @@ export default grammar({
     [$.mutation_expression, $.coercion_expression],
     // A ternary's ':' can also start a coercion's source type annotation.
     [$.type_identifier, $.value_identifier],
+    [$._non_function_inline_type, $.value_identifier],
     [$._non_function_inline_type, $.primary_expression],
     [$.block, $.record_type],
+    [$.block, $.record_type, $.record_pattern],
+    [$.record_type, $.record_pattern],
     [$.record_type_field, $.primary_expression, $._record_field_name],
     [$.record_type_field, $.primary_expression],
     [$.object_type_field, $.primary_expression, $.object_field],
@@ -933,7 +937,7 @@ export default grammar({
     record_pattern: ($) =>
       seq(
         '{',
-        commaSep1t(
+        commaSept(
           seq(
             optional('?'),
             choice($.value_identifier, $.value_identifier_path),
@@ -1402,7 +1406,12 @@ export default grammar({
     _identifier: (_) => /[a-z_][a-zA-Z0-9_']*/,
 
     value_identifier: ($) =>
-      choice($._identifier, $._reserved_identifier, $._escape_identifier),
+      choice(
+        $._identifier,
+        $._reserved_identifier,
+        $._escape_identifier,
+        alias($.unit_type, 'unit'),
+      ),
 
     _escape_identifier: ($) => token(seq('\\"', /[^"]+/, '"')),
 

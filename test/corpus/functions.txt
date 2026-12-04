@@ -254,6 +254,22 @@ Record pattern
     (number))))
 
 ===================================================
+Empty record pattern in a function parameter
+===================================================
+
+({}) => 0
+
+---
+
+(source_file
+  (expression_statement
+    (function
+      (formal_parameters
+        (parameter
+          (record_pattern)))
+      (number))))
+
+===================================================
 Ref assignment as body
 ===================================================
 
