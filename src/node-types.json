@@ -3941,7 +3941,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "array_pattern",
@@ -5603,6 +5603,10 @@
   },
   {
     "type": "type",
+    "named": false
+  },
+  {
+    "type": "unit",
     "named": false
   },
   {

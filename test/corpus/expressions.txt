@@ -1573,6 +1573,24 @@ condition ? a + b : c + d
         (value_identifier)))))
 
 ================================================================================
+Call to unit in a ternary alternative
+================================================================================
+
+n ? 0 : unit(1)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (ternary_expression
+      (value_identifier)
+      (number)
+      (call_expression
+        (value_identifier)
+        (arguments
+          (number))))))
+
+================================================================================
 Nested ternary consequents preserve the outer colon
 ================================================================================
 
